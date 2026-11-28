@@ -1,0 +1,15 @@
+# Chapter 25 - PostgreSQL with the pgvector extension, for local development.
+# Start:  docker compose up -d      Stop:  docker compose down
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: northwind
+      POSTGRES_PASSWORD: northwind_dev  # Development only. Never reuse.
+      POSTGRES_DB: northwind
+    ports:
+      - "5433:5432"  # Port 5433 on your machine, to avoid clashes.
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # Data survives restarts.
+volumes:
+  pgdata:

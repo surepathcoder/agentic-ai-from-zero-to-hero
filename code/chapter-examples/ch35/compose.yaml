@@ -1,0 +1,19 @@
+# Chapter 35 - Local PostgreSQL and Redis for the production service.
+# Start: docker compose up -d     Stop: docker compose down
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: northwind
+      POSTGRES_PASSWORD: northwind_dev  # Development only.
+      POSTGRES_DB: northwind
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:8
+    ports:
+      - "6380:6379"
+volumes:
+  pgdata:

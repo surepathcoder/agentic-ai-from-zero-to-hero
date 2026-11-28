@@ -1,0 +1,88 @@
+[
+  {
+    "id": "returns-window",
+    "question": "How many days do I have to return headphones?",
+    "found": true,
+    "must_include": [
+      "30"
+    ],
+    "acceptable_chunks": [
+      "returns-policy#0",
+      "returns-policy#1"
+    ]
+  },
+  {
+    "id": "earbuds-hygiene",
+    "question": "Can I return opened earbuds that work fine?",
+    "found": true,
+    "must_include": [
+      "hygiene"
+    ],
+    "acceptable_chunks": [
+      "returns-policy#1"
+    ]
+  },
+  {
+    "id": "refund-time",
+    "question": "How long does a refund take after you get my return?",
+    "found": true,
+    "must_include": [
+      "5",
+      "7"
+    ],
+    "acceptable_chunks": [
+      "returns-policy#3"
+    ]
+  },
+  {
+    "id": "express-price",
+    "question": "What does express shipping cost?",
+    "found": true,
+    "must_include": [
+      "14.99"
+    ],
+    "acceptable_chunks": [
+      "shipping-policy#1"
+    ]
+  },
+  {
+    "id": "weather-guarantee",
+    "question": "My order was late due to snow. Do I get shipping back?",
+    "found": true,
+    "must_include": [
+      "weather"
+    ],
+    "acceptable_chunks": [
+      "shipping-policy#2"
+    ]
+  },
+  {
+    "id": "bulb-5ghz",
+    "question": "Will the Lumi bulbs connect to a 5 GHz network?",
+    "found": true,
+    "must_include": [
+      "2.4"
+    ],
+    "acceptable_chunks": [
+      "product-lumi-smart-bulb#1"
+    ]
+  },
+  {
+    "id": "no-crypto",
+    "question": "Can I pay with Bitcoin?",
+    "found": true,
+    "must_include": [
+      "cryptocurrency"
+    ],
+    "acceptable_chunks": [
+      "account-and-orders-faq#1"
+    ]
+  },
+  {
+    "id": "unknown-store",
+    "question": "What are the opening hours of your Chicago store?",
+    "found": false,
+    "must_include": [],
+    "acceptable_chunks": []
+  }
+]

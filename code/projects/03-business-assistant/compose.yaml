@@ -1,0 +1,15 @@
+# Project 3 - PostgreSQL for the business assistant.
+# Start: docker compose up -d     Stop: docker compose down
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: owner
+      POSTGRES_PASSWORD: owner_dev  # Development only.
+      POSTGRES_DB: business
+    ports:
+      - "5435:5432"
+    volumes:
+      - bizdata:/var/lib/postgresql/data
+volumes:
+  bizdata:

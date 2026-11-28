@@ -1,0 +1,10 @@
+# Never send these into the image.
+.env
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+chroma_db
+*.sqlite
+*.db
+traces.jsonl

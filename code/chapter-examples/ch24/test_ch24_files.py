@@ -17,7 +17,10 @@ def test_pdf_has_one_document_per_page(tmp_path):
 
     path = tmp_path / "care-guide.pdf"
     pdf = FPDF()
-    for text in ("Use alcohol wipes to clean the cushions.", "Let them dry fully."):
+    for text in (
+        "Use alcohol wipes to clean the cushions.",
+        "Let them dry fully.",
+    ):
         pdf.add_page()
         pdf.set_font("Helvetica", size=12)
         pdf.multi_cell(0, 8, text)

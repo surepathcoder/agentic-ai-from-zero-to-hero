@@ -172,7 +172,7 @@ When everything works, you'll see:
 [OK] Groq answered: 'ready'
 ```
 
-Your Python patch version may differ. If a line says `[FAIL]`, it tells you what to fix. Also see [Troubleshooting](#%EF%B8%8F-troubleshooting).
+Your Python patch version may differ. If a line says `[FAIL]`, it tells you what to fix. Also see **Troubleshooting** below.
 
 > **Windows users, do this once:** model answers often contain characters the old Windows console encoding can't print, which causes `UnicodeEncodeError`. Avoid it by running this in PowerShell before you start:
 >

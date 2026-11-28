@@ -1,35 +1,22 @@
 # Agentic AI: From Zero to Hero — Source Code
 
-Companion code and sample data for the book. This repository contains the
-source code and materials needed to run the examples. It does not include a
-book PDF; the book is published separately through Amazon KDP.
+**Start with the [main README](../README.md).** It walks you through setup step by step, lists what each chapter needs, and has a troubleshooting table.
 
-## What's here
-
-- `chapter-examples/` — examples organized by chapter, including offline tests
-- `projects/` — three complete agent projects, each with its own README
-- `data/` — fictional sample data used by the examples
-- `pyproject.toml` and `uv.lock` — Python dependencies and reproducible setup
-- `Dockerfile` and `compose.yaml` — container setup for applicable examples
-
-## Set up
-
-Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
+Short version, from this `code/` folder:
 
 ```bash
-uv sync
-cp .env.example .env
+uv sync                     # installs Python 3.13 (if needed) and all packages
+cp .env.example .env        # Windows: copy .env.example .env
+# edit .env and add your free GOOGLE_API_KEY
+uv run python chapter-examples/ch05/check_setup.py
+uv run pytest -q            # offline tests, no API key needed
 ```
 
-Add your provider keys to `.env` only if you want to run examples that call a
-hosted model. Never commit `.env`; `.env.example` is safe to share.
+- `chapter-examples/` — one folder per chapter, with offline tests
+- `projects/` — the three complete projects, each with its own README
+- `data/` — fictional sample data (Northwind Gadgets)
 
-Run the offline checks with:
+## License
 
-```bash
-uv run pytest
-```
-
-To explore an example, open its chapter folder under `chapter-examples/`.
-The complete projects have setup and run instructions in their respective
-`projects/*/README.md` files.
+The source code is released under the [MIT License](LICENSE). The book's
+text is copyright © 2026 Michael Sistoni, all rights reserved.

@@ -1,97 +1,88 @@
-﻿# Agentic AI: From Zero to Hero
+# Agentic AI: From Zero to Hero
 
-### Official Companion Code Repository
+### Official companion code
 
-Welcome! This repository contains the companion source code for **[Agentic AI: From Zero to Hero](https://github.com/surepathcoder/agentic-ai-from-zero-to-hero)** by **Michael Sistoni**.
+This repository contains every runnable example, sample file, and project from the book **Agentic AI: From Zero to Hero** by **Michael Sistoni**.
 
-The book teaches you how to understand, build, test, and deploy intelligent AI agents — starting with the fundamentals and progressing to complete real-world projects.
-
-You do not need to be an AI expert to get started. Follow the instructions below and build along with the book.
+You don't need to be an AI expert. If you can run a Python script, follow the steps below and you'll have the first example working in about 10 minutes.
 
 ---
 
-## 📚 What's Inside?
+## ⚡ Quick start
 
-The repository is organized into two main sections:
-
-```text
-agentic-ai-from-zero-to-hero/
-│
-├── README.md
-│
-└── code/
-    ├── chapter-examples/
-    │   ├── ch05/
-    │   ├── ch06/
-    │   ├── ch07/
-    │   └── ...
-    │
-    ├── projects/
-    │   └── ...
-    │
-    ├── pyproject.toml
-    ├── uv.lock
-    └── ...
-```
-
-| Folder | What's inside |
-|---|---|
-| `chapter-examples/` | Practical code examples organized by book chapter |
-| `projects/` | Three complete projects developed in Part VIII |
-| `pyproject.toml` | Project configuration and dependencies |
-| `uv.lock` | Exact dependency versions used for the project |
-
-**Tip:** Code listings in the book include their corresponding file paths. For example:
-
-`code/chapter-examples/ch09/mini_agent.py`
-
-Use those paths to find the matching examples.
-
----
-
-## ⚙️ Requirements
-
-Before running the examples, install:
-
-- **Python 3.13**
-- **uv** — Python project and package manager
-- **Git** — to clone the repository
-- An internet connection
-- An AI provider API key for examples that call an AI model
-
-You do not need to install every Python package manually. The project uses `uv` to install the required dependencies.
-
----
-
-## 🚀 Step 1: Download the Repository
-
-Open your terminal or command prompt and run:
+Already have Git and uv? These commands get you running:
 
 ```bash
 git clone https://github.com/surepathcoder/agentic-ai-from-zero-to-hero.git
+cd agentic-ai-from-zero-to-hero/code
+uv sync
 ```
 
-Enter the downloaded repository:
+Then copy the settings file and add your free Gemini key (see [Step 4](#-step-4-add-your-api-key)):
 
 ```bash
-cd agentic-ai-from-zero-to-hero
+cp .env.example .env            # macOS / Linux / Git Bash
+copy .env.example .env          # Windows Command Prompt or PowerShell
 ```
 
-Then enter the code directory:
+Check everything works:
 
 ```bash
-cd code
+uv run python chapter-examples/ch05/check_setup.py
 ```
 
-All the following setup commands should be run from inside this `code/` directory.
+New to any of this? Follow the full steps below instead.
 
 ---
 
-## 🐍 Step 2: Install Python and uv
+## 📚 What's inside
 
-Make sure Python 3.13 is installed.
+```text
+agentic-ai-from-zero-to-hero/
+└── code/                     ← run every command from here
+    ├── chapter-examples/     one folder per chapter: ch05, ch06, ... ch37
+    ├── projects/             the three complete projects (Part VIII)
+    ├── data/                 fictional sample data (Northwind Gadgets)
+    ├── .env.example          settings template: copy it to .env
+    ├── pyproject.toml        dependencies
+    ├── uv.lock               exact versions the book was tested with
+    ├── Dockerfile            container image (Chapter 36)
+    └── compose.yaml          app + services (Chapter 36)
+```
 
-Install `uv` using the instructions for your operating system.
+Every code listing in the book shows its file path, for example `code/chapter-examples/ch09/mini_agent.py`. Use that path to find the file here.
+
+---
+
+## ⚙️ What you need
+
+| Tool | Needed for | Install |
+|---|---|---|
+| **Git** | Downloading this repository | [git-scm.com](https://git-scm.com/downloads) (or use **Code → Download ZIP** on GitHub) |
+| **uv** | Installing Python and all packages | Step 2 below |
+| **A free Gemini API key** | Every example that calls a model | Step 4 below |
+| **Docker Desktop** | Only Chapters 25, 35, 36 and Project 3 | [docker.com](https://www.docker.com/products/docker-desktop/) |
+
+You do **not** need to install Python yourself. If Python 3.13 isn't on your computer, `uv` downloads it automatically and keeps it separate from any other Python you have.
+
+You do **not** need a paid account. The book uses free tiers (Gemini, with Groq as a backup).
+
+---
+
+## 🚀 Step 1: Download the code
+
+```bash
+git clone https://github.com/surepathcoder/agentic-ai-from-zero-to-hero.git
+cd agentic-ai-from-zero-to-hero/code
+```
+
+No Git? On the GitHub page, click **Code → Download ZIP**, unzip it, and open a terminal in the `code` folder.
+
+> **Important:** run every command in this README from inside the `code/` folder.
+
+---
+
+## 🐍 Step 2: Install uv
 
 **Windows (PowerShell):**
 
@@ -105,27 +96,27 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Check that uv is installed:
+**Close your terminal and open a new one**, then check:
 
 ```bash
 uv --version
 ```
 
+If you see `uv: command not found` (or "not recognized"), the new terminal step was skipped. Open a fresh terminal and try again.
+
 ---
 
-## 📦 Step 3: Install Project Dependencies
+## 📦 Step 3: Install the packages
 
-From inside the `code/` directory, run:
+From the `code/` folder:
 
 ```bash
 uv sync
 ```
 
-This installs the project's dependencies using the versions recorded in `uv.lock`.
+This creates a private environment in `code/.venv` and installs the exact versions from `uv.lock`, the same versions the book was tested with. The first run takes a minute or two.
 
-You should use `uv run` when executing Python scripts so they run inside the project's environment.
-
-For example:
+Always run scripts with `uv run`, so they use that environment:
 
 ```bash
 uv run python chapter-examples/ch05/hello_llm.py
@@ -133,192 +124,209 @@ uv run python chapter-examples/ch05/hello_llm.py
 
 ---
 
-## 🔑 Step 4: Configure Your API Keys
+## 🔑 Step 4: Add your API key
 
-The book uses **Google Gemini** as its default AI provider and **Groq** as an alternative.
+1. Copy the settings template:
 
-You need an API key to run examples that communicate with these providers.
+   ```bash
+   cp .env.example .env      # macOS / Linux / Git Bash
+   copy .env.example .env    # Windows
+   ```
 
-### Google Gemini
+2. Get a **free Gemini key** at [Google AI Studio](https://aistudio.google.com/apikey) (sign in → **Create API key** → copy it).
+3. *(Optional)* Get a free **Groq** key at [console.groq.com/keys](https://console.groq.com/keys). It's a backup provider for when you hit Gemini's rate limit.
+4. Open `.env` in a text editor and replace the placeholder values:
 
-1. Visit [Google AI Studio](https://aistudio.google.com/apikey).
-2. Sign in with your Google account.
-3. Create an API key.
-4. Copy your key.
+   ```env
+   GOOGLE_API_KEY=paste-your-gemini-key-here
+   GROQ_API_KEY=paste-your-groq-key-here
+   MODEL=google_genai:gemini-3.5-flash-lite
+   ```
 
-### Groq
+   No quotes and no spaces around `=`.
 
-1. Visit [Groq Console](https://console.groq.com/keys).
-2. Create an API key.
-3. Copy your key.
+> **Windows tip:** make sure the file is named exactly `.env`, not `.env.txt`. In File Explorer, turn on **View → File name extensions** to check.
 
-### Create your `.env` file
+> **Keep your key secret.** `.env` is already in `.gitignore`, so Git won't upload it. Never paste your key into code, screenshots, or GitHub issues.
 
-Inside the `code/` directory, create a file named:
-
-```text
-.env
-```
-
-Add your API keys:
-
-```env
-GOOGLE_API_KEY=your_google_api_key_here
-GROQ_API_KEY=your_groq_api_key_here
-
-MODEL=google_genai:gemini-3.5-flash-lite
-```
-
-Replace the example values with your actual API keys.
-
-**Important:** Never share your API keys or commit your `.env` file to GitHub. Make sure `.env` is included in `.gitignore`.
-
-Google Gemini is the default model. Groq is optional unless you are running examples that use it.
+The other settings in `.env` (`API_KEYS`, `RESEARCH_USER_AGENT`, `LANGSMITH_*`) are only for later chapters. The book tells you when to fill them in.
 
 ---
 
-## ✅ Step 5: Check Your Setup
-
-After installing the dependencies and configuring your environment, run:
+## ✅ Step 5: Check your setup
 
 ```bash
 uv run python chapter-examples/ch05/check_setup.py
 ```
 
-This script checks your Python environment and API configuration.
+When everything works, you'll see:
 
-If everything is configured correctly, you should see successful checks for Python, your `.env` file, and your configured AI providers.
+```text
+[OK] Python 3.13.6
+[OK] .env file found
+[OK] GOOGLE_API_KEY is set
+[OK] GROQ_API_KEY is set (optional)
+[OK] Gemini answered: 'Ready'
+[OK] Groq answered: 'ready'
+```
+
+Your Python patch version may differ. If a line says `[FAIL]`, it tells you what to fix. Also see [Troubleshooting](#%EF%B8%8F-troubleshooting).
+
+> **Windows users, do this once:** model answers often contain characters the old Windows console encoding can't print, which causes `UnicodeEncodeError`. Avoid it by running this in PowerShell before you start:
+>
+> ```powershell
+> $env:PYTHONUTF8 = "1"
+> ```
+>
+> To make it permanent, add a user environment variable `PYTHONUTF8` with the value `1` (Start → "Edit environment variables for your account").
 
 ---
 
-## ▶️ Step 6: Run the Chapter Examples
+## ▶️ Step 6: Run the examples
 
-The examples are organized by chapter.
-
-For example, to run the Chapter 9 mini agent:
+Use the file path from the book's listing caption:
 
 ```bash
 uv run python chapter-examples/ch09/mini_agent.py
 ```
 
-To run a different example, find its file path in the book and use the same pattern:
+Chapters with their own folder can also be run from that folder, as the book sometimes shows:
 
 ```bash
-uv run python path/to/example.py
+cd chapter-examples/ch09
+uv run python mini_agent.py
 ```
 
-**Learning recommendation:** Try typing the examples yourself before looking at the repository solution. Then compare your code with the provided version. This helps you understand how each agent works instead of simply copying code.
+**Model answers vary.** Your output won't match the book word for word. That's normal for language models. What should match is the *behavior*: which tool was called, which source was cited, whether the agent asked for approval.
+
+### Run these first
+
+A few examples use data created by an earlier one. If you skip around, run the setup script first:
+
+| Before you run… | Run this once |
+|---|---|
+| Ch 24 `search_index.py`, `rag_chain.py`, Ch 26, Ch 31 | `uv run python chapter-examples/ch24/build_index.py` |
+| Ch 27 `sql_agent.py`, Ch 29 | `uv run python chapter-examples/ch27/create_db.py` |
+| Ch 25 | Start Docker Desktop, then `cd chapter-examples/ch25` and `docker compose up -d` |
+| Ch 35 | Start Docker Desktop, then `cd chapter-examples/ch35` and `docker compose up -d` |
+| Ch 36 | Start Docker Desktop, set `API_KEYS` in `.env`, then `docker compose up -d --build` from `code/` |
+
+Examples that build on an earlier chapter's code (for example, Ch 10 uses Ch 9's agent) find that code automatically. You don't need to copy files between folders.
+
+### What each part needs
+
+| Part | Chapters | API key | Docker |
+|---|---|---|---|
+| II. Building Your First Agent | 5–10 | ✅ | — |
+| III. LangChain Agents | 11–16 | ✅ | — |
+| IV. LangGraph | 17–22 | ✅ | — |
+| V. Knowledge, Databases, and MCP | 23–29 | ✅ | Ch 25 only |
+| VI. Trustworthy Agents | 30–33 | ✅ | — |
+| VII. Deploying Agents | 34–37 | ✅ | Ch 35, 36 |
+| VIII. Real-World Projects | 38–40 | ✅ | Project 3 only |
+
+Part I (Chapters 1–4) is concepts only: no code to run.
 
 ---
 
-## 🧪 Step 7: Run the Tests
+## 🏗️ The three projects
 
-The repository includes automated tests for checking the examples.
+Each project has its own README with step-by-step commands.
 
-From inside `code/`, run:
+| Project | Chapter | What it does | Folder |
+|---|---|---|---|
+| **1. Customer support agent** | 38 | Answers from help documents with verified citations, looks up orders safely, applies return rules in code, and hands hard cases to a human. | [`code/projects/01-support-agent`](code/projects/01-support-agent) |
+| **2. Research agent** | 39 | Plans searches, gathers sources from Wikipedia and arXiv, writes a cited report, and checks every citation. | [`code/projects/02-research-agent`](code/projects/02-research-agent) |
+| **3. Multi-agent business assistant** | 40 | A supervisor and an analyst agent, a supplier connected over MCP, role permissions, human approval before purchases, and an audit log. Needs Docker. | [`code/projects/03-business-assistant`](code/projects/03-business-assistant) |
+
+---
+
+## 🧪 Run the tests (no API key needed)
+
+The tests use fake models, so they run offline and cost nothing:
 
 ```bash
 uv run pytest -q
 ```
 
-To run tests for a particular chapter:
+Run one chapter's tests:
 
 ```bash
 uv run pytest chapter-examples/ch09
 ```
 
-To check code quality with Ruff:
-
-```bash
-uv run ruff check chapter-examples
-```
-
-The tests use fake models and mocked services where appropriate, so the offline test suite does not require real AI API calls.
+If these pass, your installation is fine. Any remaining problem is with your key, network, or provider limits.
 
 ---
 
-## 🤖 Switching AI Providers
+## 🤖 Switching AI providers
 
-From Part III onward, many examples use the `MODEL` setting to choose the AI provider.
+From Part III onward, the examples read the model from the `MODEL` line in `.env`.
 
-The default configuration is:
+| Provider | `MODEL` value | Notes |
+|---|---|---|
+| Google Gemini (default) | `google_genai:gemini-3.5-flash-lite` | Free tier |
+| Groq | `groq:openai/gpt-oss-20b` | Free tier; good backup when Gemini says 429 |
 
-```env
-MODEL=google_genai:gemini-3.5-flash-lite
-```
+Appendix B shows how to switch to OpenAI or Anthropic Claude. Those need their own (paid) key and package, and weren't part of the book's testing.
 
-For Groq, use:
-
-```env
-MODEL=groq:openai/gpt-oss-20b
-```
-
-The book also explains how to configure OpenAI and Anthropic for compatible LangChain examples.
-
-**Note:** Part II contains provider-specific examples using the Gemini and Groq SDKs directly. Changing `MODEL` does not automatically switch those raw-SDK examples.
+**Note:** Part II (Chapters 5–10) calls the provider SDKs directly, so changing `MODEL` doesn't affect those files. Chapters 6 and 8 have separate Gemini and Groq files; Chapters 9 and 10 use Gemini.
 
 ---
 
 ## 🛠️ Troubleshooting
 
-Having problems? Start here.
-
-| Problem | What to check |
+| Problem | Fix |
 |---|---|
-| `ModuleNotFoundError` | Run `uv sync` and execute scripts using `uv run python ...` |
-| API key not provided | Check that `.env` exists and the key name is correct |
-| Model not found | Check the model name and the provider's currently available models |
-| Error 429 | You may have reached the provider's rate limit. Wait and try again |
-| Tests cannot find a module | Run tests from inside the `code/` directory |
-| Unexpected dependency errors | Run `uv sync` to restore the locked package versions |
+| `uv: command not found` / not recognized | Close and reopen your terminal after installing uv. |
+| `ModuleNotFoundError` | Run `uv sync` in `code/`, and start scripts with `uv run python ...`, not just `python ...`. |
+| `No API key was provided` / `api_key client option must be set` | `.env` is missing, misnamed (`.env.txt`), in the wrong folder (it belongs in `code/`), or the key name is misspelled. |
+| `UnicodeEncodeError: 'charmap' codec ...` (Windows) | Run `$env:PYTHONUTF8 = "1"` in PowerShell (see Step 5). |
+| Error `429` / quota exceeded | You hit the free-tier rate limit. Wait a minute, or switch to Groq with `MODEL=groq:openai/gpt-oss-20b`. |
+| Model not found / `404` | Providers retire models. Check the provider's current model list and update `MODEL` in `.env`. |
+| Empty search results or "I don't know" answers (Ch 24, 26, 31) | Build the index first: `uv run python chapter-examples/ch24/build_index.py`. |
+| `no such table` (Ch 27, 29) | Run `chapter-examples/ch27/create_db.py` first. |
+| `connection refused` (Ch 25, 35, Project 3) | Start Docker Desktop and run `docker compose up -d` in that example's folder. |
+| `port is already allocated` | Another container uses that port. Run `docker ps`, then `docker compose down` in the other folder. |
+| Different output from the book | Expected: model answers vary. Check the behavior, not the exact words. |
 
-For more troubleshooting guidance, see **Appendix C: Troubleshooting Guide** in the book.
+Still stuck? See **Appendix C: Troubleshooting** in the book. If you think the code has a bug, [open an issue](https://github.com/surepathcoder/agentic-ai-from-zero-to-hero/issues) with:
+
+- the command you ran
+- the full error message
+- your operating system and the output of `uv --version`
+
+**Remove your API keys from anything you paste.**
 
 ---
 
-## 🔐 Security and Responsible Use
-
-Please follow these precautions:
+## 🔐 Security and responsible use
 
 - Never commit API keys, passwords, or other secrets.
-- Do not send private customer information to free-tier AI services.
-- Check the current terms and privacy policies of your AI provider.
-- Be aware that free-tier providers may impose usage limits.
-- Set spending limits when experimenting with paid APIs.
-
-The examples use fictional business data. Do not assume they are ready to handle real customer information without additional security, testing, and deployment work.
+- Don't send private or customer data to free-tier AI services. Providers may use free-tier prompts to improve their products.
+- Set spending limits if you switch to a paid API.
+- The examples use **fictional** data (Northwind Gadgets). Add the security, testing, and deployment work from Parts VI and VII before using any of it with real users.
 
 ---
 
-## 📖 Get the Book
+## 📖 The book
 
-This repository is designed to be used alongside:
-
-**This source-code repository contains no PDF files. The PDF edition of the book will be published separately through Amazon KDP.**
-
-**Agentic AI: From Zero to Hero**  
+**Agentic AI: From Zero to Hero**
 *A Practical Guide to Understanding, Building, and Deploying Intelligent AI Agents*
+by Michael Sistoni. Available on Amazon in ebook and paperback.
 
-Read the book, run the examples, complete the exercises, and experiment with your own ideas.
+This repository has the code only. The explanations, diagrams, and exercises are in the book.
 
 ---
 
 ## 👨‍💻 Author
 
-**Michael Sistoni**
-
-GitHub: [@surepathcoder](https://github.com/surepathcoder)
-
-Repository: [agentic-ai-from-zero-to-hero](https://github.com/surepathcoder/agentic-ai-from-zero-to-hero)
+**Michael Sistoni** · GitHub [@surepathcoder](https://github.com/surepathcoder)
 
 ---
 
+## 📄 License
+
+The source code is released under the [MIT License](LICENSE): use it, change it, and build on it freely. The book's text is copyright © 2026 Michael Sistoni, all rights reserved.
+
 **Happy building!**
-
-*Learn. Build. Experiment. Deploy.*
-
-
-## License
-
-The source code is released under the [MIT License](LICENSE). The book's text is
-copyright © 2026 Michael Sistoni, all rights reserved.

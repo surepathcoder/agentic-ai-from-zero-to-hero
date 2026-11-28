@@ -317,3 +317,8 @@ Repository: [agentic-ai-from-zero-to-hero](https://github.com/surepathcoder/agen
 
 *Learn. Build. Experiment. Deploy.*
 
+
+## License
+
+The source code is released under the [MIT License](LICENSE). The book's text is
+copyright © 2026 Michael Sistoni, all rights reserved.

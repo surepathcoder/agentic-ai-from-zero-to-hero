@@ -294,6 +294,8 @@ The examples use fictional business data. Do not assume they are ready to handle
 
 This repository is designed to be used alongside:
 
+**This source-code repository contains no PDF files. The PDF edition of the book will be published separately through Amazon KDP.**
+
 **Agentic AI: From Zero to Hero**  
 *A Practical Guide to Understanding, Building, and Deploying Intelligent AI Agents*
 
@@ -314,3 +316,4 @@ Repository: [agentic-ai-from-zero-to-hero](https://github.com/surepathcoder/agen
 **Happy building!**
 
 *Learn. Build. Experiment. Deploy.*
+

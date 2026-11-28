@@ -80,6 +80,8 @@ No Git? On the GitHub page, click **Code → Download ZIP**, unzip it, and open 
 
 > **Important:** run every command in this README from inside the `code/` folder.
 
+> **Windows tip:** keep the folder somewhere short, such as `C:\Users\you\agentic-ai` or your `Downloads` folder. Very deep folders (for example inside OneDrive) can exceed Windows' 260-character path limit and cause confusing `FileNotFoundError`s during the tests.
+
 ---
 
 ## 🐍 Step 2: Install uv
@@ -287,6 +289,7 @@ Appendix B shows how to switch to OpenAI or Anthropic Claude. Those need their o
 | Empty search results or "I don't know" answers (Ch 24, 26, 31) | Build the index first: `uv run python chapter-examples/ch24/build_index.py`. |
 | `no such table` (Ch 27, 29) | Run `chapter-examples/ch27/create_db.py` first. |
 | `connection refused` (Ch 25, 35, Project 3) | Start Docker Desktop and run `docker compose up -d` in that example's folder. |
+| `FileNotFoundError` inside `.venv` (Windows) | The folder path is too long. Move the repository to a shorter folder, delete `code/.venv`, and run `uv sync` again. |
 | `port is already allocated` | Another container uses that port. Run `docker ps`, then `docker compose down` in the other folder. |
 | Different output from the book | Expected: model answers vary. Check the behavior, not the exact words. |
 

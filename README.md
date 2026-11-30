@@ -6,6 +6,21 @@ This repository contains every runnable example, sample file, and project from t
 
 You don't need to be an AI expert. If you can run a Python script, follow the steps below and you'll have the first example working in about 10 minutes.
 
+<a href="https://surepath6.gumroad.com/l/agentic-ai-from-zero-to-hero"><img src="assets/cover.jpg" alt="Agentic AI: From Zero to Hero book cover" width="200" align="right"></a>
+
+### 📖 Get the book
+
+The code is free. The book explains it: why each piece works, what breaks in production, and how to fix it, with 62 diagrams across 413 pages.
+
+- Build an agent from scratch, then with LangChain and LangGraph
+- RAG with verified citations, memory, planning, and human approval
+- MCP, security, evals, tracing, and deployment with FastAPI and Docker
+- Three complete projects: support agent, research agent, multi-agent business assistant
+
+**[Get the ebook (EPUB + PDF) on Gumroad →](https://surepath6.gumroad.com/l/agentic-ai-from-zero-to-hero)**
+
+<br clear="right">
+
 ---
 
 ## ⚡ Quick start

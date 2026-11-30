@@ -250,9 +250,11 @@ Part I (Chapters 1–4) is concepts only: no code to run.
 
 Each project has its own README with step-by-step commands.
 
+<a href="code/projects/01-support-agent"><img src="code/projects/01-support-agent/docs/screenshots/04-approval.png" alt="Nova, the AI support agent from Project 1" width="720"></a>
+
 | Project | Chapter | What it does | Folder |
 |---|---|---|---|
-| **1. Customer support agent** | 38 | Answers from help documents with verified citations, looks up orders safely, applies return rules in code, and hands hard cases to a human. | [`code/projects/01-support-agent`](code/projects/01-support-agent) |
+| **1. Nova, AI support agent** (web app) | 38 | A full web app: customers chat with Nova, which tracks orders, starts returns, refunds late shipping, searches the web, and asks for approval before every action. Staff desk included. | [`code/projects/01-support-agent`](code/projects/01-support-agent) |
 | **2. Research agent** | 39 | Plans searches, gathers sources from Wikipedia and arXiv, writes a cited report, and checks every citation. | [`code/projects/02-research-agent`](code/projects/02-research-agent) |
 | **3. Multi-agent business assistant** | 40 | A supervisor and an analyst agent, a supplier connected over MCP, role permissions, human approval before purchases, and an audit log. Needs Docker. | [`code/projects/03-business-assistant`](code/projects/03-business-assistant) |
 

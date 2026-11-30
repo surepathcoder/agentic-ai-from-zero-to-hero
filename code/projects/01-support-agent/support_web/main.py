@@ -16,7 +16,13 @@ from pydantic import BaseModel, Field
 from support_web import security
 from support_web.agent import run_turn
 from support_web.config import Settings
-from support_web.db import connect, now, rows
+from support_web.db import (
+    SCHEMA_VERSION,
+    connect,
+    now,
+    rows,
+    schema_version,
+)
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 log = logging.getLogger("support")
@@ -30,6 +36,10 @@ class Login(BaseModel):
 
 class ChatMessage(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
+
+
+class Decision(BaseModel):
+    approve: bool
 
 
 class Feedback(BaseModel):
@@ -56,23 +66,34 @@ async def start_agent(settings: Settings):
     import aiosqlite
     from langchain.chat_models import init_chat_model
     from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
-    from support_agent import make_checkpointer
 
-    from support_web.agent import build_index, build_web_agent, open_store
+    from support_web.agent import (
+        build_index,
+        build_web_agent,
+        make_web_checkpointer,
+        open_store,
+    )
     from support_web.seed import seed
 
-    if not settings.db_path.exists():
-        log.info("No database yet: creating demo data")
+    if schema_version(settings.db_path) != SCHEMA_VERSION:
+        log.info("No database, or an older demo one: creating demo data")
+        settings.checkpoints_path.unlink(missing_ok=True)
         seed(settings.db_path)
     store = open_store(settings.chroma_dir)
     if not store.get(limit=1)["ids"]:
         log.info("Indexed %d help-center chunks", build_index(store))
     conn = await aiosqlite.connect(settings.checkpoints_path)
-    # Same safety settings as the book's checkpointer: only our two
-    # answer classes may be restored from saved state.
-    saver = AsyncSqliteSaver(conn, serde=make_checkpointer().serde)
-    model = init_chat_model(settings.model, timeout=60, max_retries=2)
-    agent = build_web_agent(model, store, settings.db_path, saver)
+    # Same safety settings as the book's checkpointer: only our answer
+    # classes may be restored from saved state.
+    saver = make_web_checkpointer(AsyncSqliteSaver, conn)
+    model = init_chat_model(settings.model, timeout=60, max_retries=1)
+    fallback = None
+    if settings.fallback_model:
+        fallback = init_chat_model(settings.fallback_model, timeout=60)
+        log.info("Fallback model: %s", settings.fallback_model)
+    agent = build_web_agent(
+        model, store, settings.db_path, saver, fallback=fallback
+    )
     return agent, conn
 
 
@@ -103,10 +124,15 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
         response = await call_next(request)
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data:; "
+            "style-src 'self' https://fonts.googleapis.com; "
+            "font-src https://fonts.gstatic.com; "
             "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
         )
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
+        if request.url.path.endswith((".html", ".js", ".css", "/")):
+            # Revalidate on every load, so a new version shows up at once.
+            response.headers["Cache-Control"] = "no-cache"
         return response
 
     def current_user(request: Request) -> User:
@@ -214,12 +240,62 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
         with db() as conn:
             return rows(
                 conn.execute(
-                    "SELECT id, order_id, reason, status, resolution, "
-                    "created_at FROM tickets WHERE customer_id = ? "
-                    "ORDER BY id DESC",
+                    "SELECT id, kind, order_id, reason, status, "
+                    "resolution, created_at FROM tickets "
+                    "WHERE customer_id = ? ORDER BY id DESC",
                     (user.id,),
                 )
             )
+
+    @app.get("/api/account")
+    def account(user: User = Depends(customer)) -> dict:
+        with db() as conn:
+            me = dict(
+                conn.execute(
+                    "SELECT id, name, email, tier, joined_on, address "
+                    "FROM customers WHERE id = ?",
+                    (user.id,),
+                ).fetchone()
+            )
+            me["store_credit"] = conn.execute(
+                "SELECT COALESCE(SUM(amount), 0) FROM credits "
+                "WHERE customer_id = ?",
+                (user.id,),
+            ).fetchone()[0]
+            me["notes"] = rows(
+                conn.execute(
+                    "SELECT id, note FROM notes WHERE customer_id = ? "
+                    "ORDER BY id",
+                    (user.id,),
+                )
+            )
+            me["callbacks"] = rows(
+                conn.execute(
+                    "SELECT id, slot, topic FROM callbacks WHERE "
+                    "customer_id = ? AND status = 'booked' ORDER BY slot",
+                    (user.id,),
+                )
+            )
+            me["returns"] = rows(
+                conn.execute(
+                    "SELECT ra_number, order_id, fee, status FROM returns "
+                    "WHERE customer_id = ? ORDER BY created_at DESC",
+                    (user.id,),
+                )
+            )
+        return me
+
+    @app.delete("/api/notes/{note_id}")
+    def forget(note_id: int, user: User = Depends(customer)) -> dict:
+        # Customers can see and delete everything the agent remembers.
+        with db() as conn:
+            deleted = conn.execute(
+                "DELETE FROM notes WHERE id = ? AND customer_id = ?",
+                (note_id, user.id),
+            ).rowcount
+        if not deleted:
+            raise HTTPException(404, "Note not found.")
+        return {"ok": True}
 
     @app.get("/api/conversations")
     def conversations(user: User = Depends(customer)) -> list[dict]:
@@ -237,7 +313,8 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
         conversation_id = secrets.token_urlsafe(12)
         with db() as conn:
             conn.execute(
-                "INSERT INTO conversations VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO conversations (id, customer_id, title, "
+                "created_at, updated_at) VALUES (?, ?, ?, ?, ?)",
                 (conversation_id, user.id, "New conversation", now(),
                  now()),
             )  # fmt: skip
@@ -268,6 +345,24 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
                     (title, conversation_id),
                 )
 
+        return stream(user, conversation_id, text=body.text.strip())
+
+    @app.post("/api/conversations/{conversation_id}/decision")
+    async def decide(
+        conversation_id: str,
+        body: Decision,
+        user: User = Depends(customer),
+    ) -> StreamingResponse:
+        """Approve or decline the actions the agent asked to take."""
+        with db() as conn:
+            convo = own_conversation(conn, conversation_id, user)
+        if not convo["pending"]:
+            raise HTTPException(409, "Nothing is waiting for approval.")
+        return stream(user, conversation_id, approve=body.approve)
+
+    def stream(
+        user: User, conversation_id: str, **turn
+    ) -> StreamingResponse:
         async def events():
             # Server-Sent Events: one "data:" line per event.
             async for event in run_turn(
@@ -275,7 +370,7 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
                 settings.db_path,
                 user.id,
                 conversation_id,
-                body.text.strip(),
+                **turn,
             ):
                 yield f"data: {json.dumps(event)}\n\n"
             yield 'data: {"type": "done"}\n\n'
@@ -307,19 +402,60 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
     @app.get("/api/staff/tickets")
     def all_tickets(
         status: Literal["open", "resolved", "all"] = "open",
+        kind: str | None = None,
         user: User = Depends(staff),
     ) -> list[dict]:
-        where = "" if status == "all" else "WHERE t.status = ?"
+        where, params = ["1 = 1"], []
+        if status != "all":
+            where.append("t.status = ?")
+            params.append(status)
+        if kind:
+            where.append("t.kind = ?")
+            params.append(kind)
         with db() as conn:
             return rows(
                 conn.execute(
                     "SELECT t.*, c.name AS customer_name, "
                     "c.email AS customer_email FROM tickets t "
-                    f"JOIN customers c ON c.id = t.customer_id {where} "
-                    "ORDER BY t.id DESC",
-                    () if status == "all" else (status,),
+                    "JOIN customers c ON c.id = t.customer_id WHERE "
+                    + " AND ".join(where)
+                    + " ORDER BY t.id DESC",
+                    params,
                 )
             )
+
+    @app.get("/api/staff/activity")
+    def activity(user: User = Depends(staff)) -> dict:
+        """What the agent did for customers: callbacks, emails, credits."""
+        with db() as conn:
+            return {
+                "callbacks": rows(
+                    conn.execute(
+                        "SELECT b.*, c.name AS customer_name FROM "
+                        "callbacks b JOIN customers c ON c.id = "
+                        "b.customer_id ORDER BY b.slot"
+                    )
+                ),
+                "emails": rows(
+                    conn.execute(
+                        "SELECT * FROM outbox ORDER BY id DESC LIMIT 20"
+                    )
+                ),
+                "credits": rows(
+                    conn.execute(
+                        "SELECT k.*, c.name AS customer_name "
+                        "FROM credits k JOIN customers c "
+                        "ON c.id = k.customer_id ORDER BY k.id DESC"
+                    )
+                ),
+                "returns": rows(
+                    conn.execute(
+                        "SELECT r.*, c.name AS customer_name "
+                        "FROM returns r JOIN customers c "
+                        "ON c.id = r.customer_id ORDER BY r.created_at DESC"
+                    )
+                ),
+            }
 
     @app.get("/api/staff/tickets/{ticket_id}")
     def ticket_detail(ticket_id: int, user: User = Depends(staff)) -> dict:
@@ -376,7 +512,10 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
                 "COALESCE(SUM(feedback = -1), 0) AS not_helpful, "
                 "CAST(AVG(latency_ms) AS INTEGER) AS avg_latency_ms, "
                 "(SELECT COUNT(*) FROM tickets WHERE status = 'open') "
-                "AS open_tickets "
+                "AS open_tickets, "
+                "(SELECT COUNT(*) FROM returns) AS returns, "
+                "(SELECT COUNT(*) FROM callbacks) AS callbacks, "
+                "(SELECT COALESCE(SUM(amount), 0) FROM credits) AS credits "
                 "FROM messages WHERE role = 'assistant'"
             ).fetchone()
         return dict(row)
@@ -398,12 +537,13 @@ def create_app(settings: Settings, agent=None) -> FastAPI:
 def transcript(conn, conversation_id: str) -> list[dict]:
     found = rows(
         conn.execute(
-            "SELECT id, role, content, citations, verified, escalated, "
-            "feedback, created_at FROM messages "
+            "SELECT id, role, content, citations, cards, suggestions, "
+            "verified, escalated, feedback, created_at FROM messages "
             "WHERE conversation_id = ? ORDER BY id",
             (conversation_id,),
         )
     )
     for m in found:
-        m["citations"] = json.loads(m["citations"])
+        for key in ("citations", "cards", "suggestions"):
+            m[key] = json.loads(m[key])
     return found

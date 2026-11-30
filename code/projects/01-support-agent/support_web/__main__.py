@@ -15,7 +15,7 @@ logging.basicConfig(
 )
 settings = load_settings()
 if not settings.model:
-    raise SystemExit("Set MODEL in code/.env, e.g. google_genai:...")
+    raise SystemExit("Set MODEL (or SUPPORT_MODEL) in code/.env")
 host, port = os.getenv("HOST", "127.0.0.1"), int(os.getenv("PORT", "8000"))
 print(f"Northwind Support: http://localhost:{port}")
 uvicorn.run(create_app(settings), host=host, port=port)

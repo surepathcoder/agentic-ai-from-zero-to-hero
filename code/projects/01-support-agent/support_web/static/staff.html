@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Northwind Support · Staff desk</title>
   <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="common.js" defer></script>
   <script src="staff.js" defer></script>
@@ -14,29 +16,29 @@
     <div class="brand"><span class="logo">N</span> Northwind Gadgets <small>Staff desk</small></div>
     <span class="spacer"></span>
     <span class="who" id="who"></span>
-    <button class="btn" id="logout">Sign out</button>
+    <button class="btn ghost" id="logout">Sign out</button>
   </header>
-  <main class="desk">
-    <section class="stats" id="stats"></section>
-    <section class="desk-main">
-      <div class="card">
-        <div class="tabs" role="tablist">
-          <button class="btn active" data-status="open">Open</button>
-          <button class="btn" data-status="resolved">Resolved</button>
-          <button class="btn" data-status="all">All</button>
+  <div class="desk-layout">
+    <nav class="desk-nav" id="nav"></nav>
+    <main class="desk">
+      <section class="stats" id="stats"></section>
+      <section id="view-tickets" class="desk-main">
+        <div class="panel">
+          <div class="panel-head" id="filters"><h2>Tickets</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Customer</th><th>Type</th><th>Reason</th><th>Order</th><th>Created</th><th>Status</th></tr></thead>
+              <tbody id="tickets"></tbody>
+            </table>
+          </div>
+          <p class="empty-state hidden" id="no-tickets">No tickets here.</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>#</th><th>Customer</th><th>Reason</th><th>Order</th><th>Created</th><th>Status</th></tr></thead>
-            <tbody id="tickets"></tbody>
-          </table>
-        </div>
-        <p class="muted small hidden" id="no-tickets">No tickets here.</p>
-      </div>
-      <aside class="card detail" id="detail">
-        <p class="muted">Select a ticket to see the customer, the order, and the conversation that led to it.</p>
-      </aside>
-    </section>
-  </main>
+        <aside class="panel detail" id="detail">
+          <p class="muted">Select a ticket to see the customer, the order, and the conversation with Nova that led to it.</p>
+        </aside>
+      </section>
+      <section id="view-activity" class="hidden"></section>
+    </main>
+  </div>
 </body>
 </html>

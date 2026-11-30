@@ -5,36 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Northwind Support · Sign in</title>
   <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="common.js" defer></script>
   <script src="login.js" defer></script>
 </head>
 <body>
-  <main class="login-wrap">
-    <form class="card login" id="login-form">
-      <div class="brand"><span class="logo">N</span> Northwind Gadgets <small>Support</small></div>
-      <h1>Sign in</h1>
-      <p class="muted">Chat with our assistant about orders, returns, and products.</p>
-      <div class="field">
-        <label for="email">Email</label>
-        <input class="input" id="email" type="email" autocomplete="username" required>
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input class="input" id="password" type="password" autocomplete="current-password" required>
-      </div>
-      <p class="error hidden" id="error" role="alert"></p>
-      <button class="btn primary" id="submit" type="submit">Sign in</button>
-      <div class="demo">
-        <span class="small muted">Demo accounts (fictional data):</span>
-        <button class="btn" type="button" data-email="alex.morgan@example.com" data-password="northwind-demo">
-          <span>Customer · Alex Morgan</span><span class="muted small">alex.morgan@example.com</span>
-        </button>
-        <button class="btn" type="button" data-email="support@example.com" data-password="staff-demo">
-          <span>Staff · Sam Rivera</span><span class="muted small">support@example.com</span>
-        </button>
-      </div>
-    </form>
+  <main class="login-page">
+    <section class="login-hero">
+      <div class="brand"><span class="logo">N</span> Northwind Gadgets</div>
+      <h1>Meet Nova, the support agent that actually fixes things.</h1>
+      <p>Nova doesn't just answer questions. It tracks your packages, starts returns, claims credits, books callbacks, and checks the web, following our policies every step of the way.</p>
+      <div class="hero-features" id="features"></div>
+    </section>
+    <section class="login-side">
+      <form class="login-card" id="login-form">
+        <div class="brand"><span class="logo">N</span> Northwind <small>Support</small></div>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to chat with Nova about your orders.</p>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="error hidden" id="error" role="alert"></p>
+        <button class="btn primary" id="submit" type="submit">Sign in</button>
+        <div class="demo">
+          <span class="small muted">Try a demo account (fictional data):</span>
+          <button class="btn demo-account" type="button" data-email="alex.morgan@example.com" data-password="northwind-demo">
+            <span class="avatar user">AM</span>
+            <span><b>Alex Morgan · Customer</b><span>7 orders, one of them stuck in transit</span></span>
+            <span class="go">→</span>
+          </button>
+          <button class="btn demo-account" type="button" data-email="support@example.com" data-password="staff-demo">
+            <span class="avatar nova">SR</span>
+            <span><b>Sam Rivera · Support staff</b><span>Tickets, callbacks, and agent activity</span></span>
+            <span class="go">→</span>
+          </button>
+        </div>
+      </form>
+    </section>
   </main>
 </body>
 </html>

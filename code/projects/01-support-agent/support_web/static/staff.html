@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwind Support · Staff desk</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="common.js" defer></script>
+  <script src="staff.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">N</span> Northwind Gadgets <small>Staff desk</small></div>
+    <span class="spacer"></span>
+    <span class="who" id="who"></span>
+    <button class="btn" id="logout">Sign out</button>
+  </header>
+  <main class="desk">
+    <section class="stats" id="stats"></section>
+    <section class="desk-main">
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="btn active" data-status="open">Open</button>
+          <button class="btn" data-status="resolved">Resolved</button>
+          <button class="btn" data-status="all">All</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Customer</th><th>Reason</th><th>Order</th><th>Created</th><th>Status</th></tr></thead>
+            <tbody id="tickets"></tbody>
+          </table>
+        </div>
+        <p class="muted small hidden" id="no-tickets">No tickets here.</p>
+      </div>
+      <aside class="card detail" id="detail">
+        <p class="muted">Select a ticket to see the customer, the order, and the conversation that led to it.</p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

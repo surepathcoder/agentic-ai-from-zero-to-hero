@@ -12,3 +12,6 @@ chroma_support/
 traces.jsonl
 report.md
 purchase_orders.json
+
+# Project 1 web app data (database, checkpoints, index)
+projects/01-support-agent/var/

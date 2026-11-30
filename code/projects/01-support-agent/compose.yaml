@@ -1,0 +1,15 @@
+# Project 1 web app in Docker. From this folder:  docker compose up --build
+# Then open http://localhost:8000
+services:
+  support:
+    build:
+      context: ../..  # The code/ folder: uv.lock, pyproject.toml, data/.
+      dockerfile: projects/01-support-agent/Dockerfile
+    env_file: ../../.env  # GOOGLE_API_KEY and MODEL; never in the image.
+    ports:
+      - "8000:8000"
+    volumes:
+      - support-data:/data  # Database, checkpoints, and index survive.
+    restart: unless-stopped
+volumes:
+  support-data:

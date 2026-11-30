@@ -8,3 +8,9 @@ chroma_db
 *.sqlite
 *.db
 traces.jsonl
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/chroma_db
+**/chroma_support
+**/var

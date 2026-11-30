@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwind Support</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="common.js" defer></script>
+  <script src="chat.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="btn ghost menu-btn" id="menu" aria-label="Show conversations">☰</button>
+    <div class="brand"><span class="logo">N</span> Northwind Gadgets <small>Support</small></div>
+    <span class="spacer"></span>
+    <span class="who" id="who"></span>
+    <button class="btn" id="logout">Sign out</button>
+  </header>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <button class="btn primary" id="new-chat">＋ New conversation</button>
+      <h3>Conversations</h3>
+      <div class="list" id="conversations"></div>
+      <h3>Your orders</h3>
+      <div class="list" id="orders"></div>
+      <h3>Your tickets</h3>
+      <div class="list" id="tickets"></div>
+    </aside>
+    <main class="chat">
+      <section class="messages" id="messages" aria-live="polite"></section>
+      <div class="composer">
+        <form id="composer">
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Ask about an order, a return, or a product…" aria-label="Message"></textarea>
+          <button class="btn primary" id="send" type="submit">Send</button>
+        </form>
+        <p class="hint">Enter to send · Shift+Enter for a new line · The assistant can make mistakes; refunds are always handled by a person.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

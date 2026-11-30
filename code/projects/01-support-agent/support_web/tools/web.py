@@ -38,7 +38,7 @@ HEADERS = {
 }
 
 
-# region safety
+# region public_url
 def is_public_url(url: str) -> bool:
     """http(s) only, and every address the host resolves to is public."""
     parts = urlparse(url)
@@ -49,6 +49,9 @@ def is_public_url(url: str) -> bool:
     except socket.gaierror:
         return False
     return all(ipaddress.ip_address(info[4][0]).is_global for info in infos)
+
+
+# endregion
 
 
 def fetch_page(url: str) -> dict:
@@ -111,9 +114,6 @@ def format_results(results: list[dict]) -> list[dict]:
         }  # fmt: skip
         for r in results
     ]
-
-
-# endregion
 
 
 def make_web_tools(

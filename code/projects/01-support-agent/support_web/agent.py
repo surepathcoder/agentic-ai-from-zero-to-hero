@@ -240,7 +240,7 @@ def build_index(store: Chroma, docs_dir: Path = DOCS_DIR) -> int:
 # endregion
 
 
-# region build
+# region guards
 TOOL_BUDGET = 8  # Tool calls per customer message before it must answer.
 
 
@@ -299,6 +299,9 @@ async def no_repeats(request, handler):
     return await handler(request)
 
 
+# endregion
+
+
 def make_web_checkpointer(saver_class=InMemorySaver, *args):
     """Like the book's make_checkpointer, also allowing WebAnswer."""
     allowed = [
@@ -323,6 +326,7 @@ def build_web_agent(
         db_path, today, web_tools
     )
 
+    # region context
     @dynamic_prompt
     def prompt(request: ModelRequest) -> str:
         customer_id = request.runtime.context.customer_id
@@ -330,6 +334,9 @@ def build_web_agent(
             RULES + "\n\n" + customer_context(db_path, customer_id, today())
         )
 
+    # endregion
+
+    # region middleware
     return create_agent(
         model=model,
         tools=tools,
@@ -362,9 +369,7 @@ def build_web_agent(
         ],
         checkpointer=checkpointer,
     )
-
-
-# endregion
+    # endregion
 
 
 def step_label(name: str, args: dict) -> str | None:
@@ -455,7 +460,6 @@ def card_for(message) -> dict | None:
     return {"tool": message.name, "data": data}
 
 
-# region turn
 def pending_actions(db_path: Path, conversation_id: str) -> list[dict]:
     with connect(db_path) as conn:
         row = conn.execute(
@@ -492,6 +496,7 @@ async def run_turn(
             "SELECT COALESCE(MAX(id), 0) FROM tickets"
         ).fetchone()[0]
 
+    # region resume
     if pending:
         # Resume the paused run with the customer's decision. Typing a
         # message instead of clicking counts as declining, with their
@@ -512,6 +517,7 @@ async def run_turn(
     else:
         yield {"type": "error", "message": "Nothing is waiting for you."}
         return
+    # endregion
 
     # The customer ID is part of the thread ID, so a conversation can
     # never be loaded under another customer's account.
@@ -675,6 +681,3 @@ async def run_turn(
         "tickets": tickets,
         "suggestions": suggestions,
     }
-
-
-# endregion

@@ -52,6 +52,8 @@ uv run python -m support_web
 
 To stop, press `Ctrl+C`. To start over with fresh demo data, run `uv run python -m support_web.seed --reset`.
 
+**Want to see the tools at work?** Run `uv run python -m support_web.demo`. It plays two conversations in the terminal and prints every step, every tool result, and every approval. Chapter 38 of the book walks through this output.
+
 ### Things to ask Nova (as Alex)
 
 | Type this | What Nova does |

@@ -276,7 +276,7 @@ def test_staff_sees_agent_activity(make_client):
     assert client.get("/api/staff/stats").json()["returns"] == 1
 
 
-# region approvals
+# region approval_test
 def test_actions_wait_for_the_customers_approval(make_client):
     client, settings = make_client(
         call("start_return",
@@ -301,6 +301,9 @@ def test_actions_wait_for_the_customers_approval(make_client):
         )
     )
     assert tool_cards(more, "start_return")[0]["created"]
+
+
+# endregion
 
 
 def test_declining_changes_nothing(make_client):
@@ -336,9 +339,6 @@ def test_typing_instead_of_clicking_declines(make_client):
             ).fetchone()[0]
             == "processing"
         )
-
-
-# endregion
 
 
 def test_repeated_identical_calls_are_not_run_twice(make_client):

@@ -155,6 +155,7 @@ def make_order_tools(db_path: Path, today: Callable[[], date]):
             "new_address": address,
         }
 
+    # region late_credit
     @tool
     def claim_late_delivery_credit(
         order_id: Annotated[str, ORDER_ID], runtime: ToolRuntime[Customer]
@@ -189,8 +190,11 @@ def make_order_tools(db_path: Path, today: Callable[[], date]):
                 (order["id"],),
             ).fetchone()
             if existing:
-                return {"credited": True, "already_credited": True,
-                        "amount": existing["amount"]}  # fmt: skip
+                return {
+                    "credited": True,
+                    "already_credited": True,
+                    "amount": existing["amount"],
+                }
             conn.execute(
                 "INSERT INTO credits (customer_id, order_id, amount, "
                 "reason, created_at) VALUES (?, ?, ?, 'late_delivery', ?)",
@@ -204,6 +208,8 @@ def make_order_tools(db_path: Path, today: Callable[[], date]):
             "refund_to": "the original payment method, in 5-7 business "
             "days",
         }
+
+    # endregion
 
     @tool
     def report_lost_package(
